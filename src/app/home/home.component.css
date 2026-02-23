@@ -1,0 +1,331 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&display=swap');
+
+:host {
+  font-family: 'Montserrat', sans-serif;
+  color: #555;
+  display: block;
+}
+
+/* ---- Contenedor global ---- */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ---- Navbar ---- */
+.navbar {
+  background-color: #f7fdf9;
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.navbar-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #2e7d32;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #555;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: #2e7d32;
+}
+
+/* ---- Hero ---- */
+.hero {
+  text-align: center;
+  padding: 80px 20px;
+  background-color: #e8f5e9;
+}
+
+.hero h1 {
+  font-size: 2.4rem;
+  color: #2e7d32;
+  margin-bottom: 16px;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  color: #666;
+  margin-bottom: 28px;
+}
+
+.btn-primary {
+  display: inline-block;
+  background-color: #ffcdd2;
+  border: none;
+  padding: 15px 30px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 25px;
+  transition: transform 0.2s, background-color 0.2s;
+  text-decoration: none;
+  color: #333;
+}
+
+.btn-primary:hover {
+  transform: scale(1.05);
+  background-color: #ef9a9a;
+}
+
+/* ---- Catálogo ---- */
+.catalog {
+  padding: 60px 0;
+  background-color: #fafafa;
+}
+
+.catalog h2 {
+  text-align: center;
+  font-size: 1.8rem;
+  color: #333;
+  margin-bottom: 24px;
+}
+
+/* Buscador */
+.search-bar {
+  max-width: 480px;
+  margin: 0 auto 24px;
+}
+
+.search-bar input {
+  width: 100%;
+  padding: 12px 20px;
+  border: 2px solid #ddd;
+  border-radius: 25px;
+  font-size: 1rem;
+  font-family: 'Montserrat', sans-serif;
+  outline: none;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+
+.search-bar input:focus {
+  border-color: #2e7d32;
+}
+
+.search-bar input::placeholder {
+  color: #aaa;
+}
+
+/* Filtros de categoría */
+.category-filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.cat-btn {
+  padding: 8px 20px;
+  border: 2px solid #2e7d32;
+  border-radius: 20px;
+  background: white;
+  color: #2e7d32;
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: 'Montserrat', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cat-btn:hover,
+.cat-btn.active {
+  background-color: #2e7d32;
+  color: white;
+}
+
+/* Grid de productos */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  transition: transform 0.2s;
+  position: relative;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.badge {
+  display: inline-block;
+  background-color: #e8f5e9;
+  color: #2e7d32;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.card h3 {
+  margin: 14px 0 6px;
+  color: #333;
+  font-size: 1rem;
+}
+
+.precio {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #2e7d32;
+}
+
+.btn-buy {
+  margin-top: 12px;
+  background-color: #2e7d32;
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-buy:hover {
+  background-color: #1b5e20;
+}
+
+.no-results {
+  text-align: center;
+  color: #999;
+  font-size: 1rem;
+  padding: 40px 0;
+}
+
+/* ---- Sobre Nosotros ---- */
+.about {
+  padding: 60px 0;
+  background-color: #f7fdf9;
+}
+
+.about h2 {
+  text-align: center;
+  font-size: 1.8rem;
+  color: #333;
+  margin-bottom: 24px;
+}
+
+.about-content {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+  line-height: 1.8;
+}
+
+.about-content p {
+  margin-bottom: 16px;
+  font-size: 1rem;
+}
+
+/* ---- Contacto ---- */
+.contact {
+  padding: 60px 0;
+}
+
+.contact h2 {
+  text-align: center;
+  font-size: 1.8rem;
+  color: #333;
+  margin-bottom: 32px;
+}
+
+.contact-info {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+
+.contact-item {
+  text-align: center;
+}
+
+.contact-item strong {
+  display: block;
+  font-size: 1rem;
+  color: #2e7d32;
+  margin-bottom: 6px;
+}
+
+.contact-item p {
+  color: #666;
+  font-size: 0.95rem;
+}
+
+/* ---- Footer ---- */
+.footer {
+  background-color: #2e7d32;
+  color: white;
+  padding: 30px 0;
+}
+
+.footer-columns {
+  text-align: center;
+}
+
+.footer-col p {
+  margin: 4px 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.footer-divider {
+  border-top: 1px solid rgba(255,255,255,0.3);
+  margin: 20px 0;
+}
+
+.copyright {
+  text-align: center;
+  font-size: 0.85rem;
+  opacity: 0.9;
+  margin: 0;
+}
+
+/* ---- Scroll suave ---- */
+:host {
+  scroll-behavior: smooth;
+}

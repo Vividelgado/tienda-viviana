@@ -1,0 +1,111 @@
+<nav class="navbar">
+  <div class="container navbar-inner">
+    <div class="logo">🌿 Viviana's Garden</div>
+    <ul class="nav-links">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#plantas">Plantas</a></li>
+      <li><a href="#nosotros">Sobre Nosotros</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="container">
+    <h1>Transforma tu hogar con naturaleza</h1>
+    <p>Encuentra las mejores plantas a domicilio con un toque de frescura.</p>
+    <a href="#plantas" class="btn-primary">Comprar ahora</a>
+  </div>
+</header>
+
+<section class="catalog" id="plantas">
+  <div class="container">
+    <h2>Nuestra Selección</h2>
+
+    <div class="search-bar">
+      <input
+        type="text"
+        placeholder="Buscar productos..."
+        [(ngModel)]="busqueda"
+        (input)="buscar()"
+      />
+    </div>
+
+    <div class="category-filters">
+      <button
+        *ngFor="let cat of categorias"
+        class="cat-btn"
+        [class.active]="categoriaActiva === cat"
+        (click)="filtrarPorCategoria(cat)"
+      >
+        {{cat}}
+      </button>
+    </div>
+
+    <div class="product-grid">
+      <div class="card" *ngFor="let producto of productosFiltrados">
+        <span class="badge">{{producto.categoria}}</span>
+        <img [src]="producto.imagen" [alt]="producto.nombre">
+        <h3>{{producto.nombre}}</h3>
+        <p class="precio">{{producto.precio}}</p>
+        <button class="btn-buy">Agregar al carrito</button>
+      </div>
+    </div>
+
+    <p class="no-results" *ngIf="productosFiltrados.length === 0">
+      No se encontraron productos.
+    </p>
+  </div>
+</section>
+
+<section class="about" id="nosotros">
+  <div class="container">
+    <h2>Sobre Nosotros</h2>
+    <div class="about-content">
+      <p>
+        En <strong>Viviana's Garden</strong> creemos que cada espacio merece un toque de naturaleza.
+        Somos una tienda dedicada a llevar plantas de la más alta calidad directamente a tu hogar,
+        con asesoría personalizada para que encuentres la planta perfecta según tu estilo de vida.
+      </p>
+      <p>
+        Nuestro compromiso es ofrecer plantas saludables, bien cuidadas y listas para alegrar
+        cualquier rincón de tu casa u oficina.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="container">
+    <h2>Contacto</h2>
+    <div class="contact-content">
+      <div class="contact-info">
+        <div class="contact-item">
+          <strong>Email</strong>
+          <p>hola&#64;vivianasgarden.com</p>
+        </div>
+        <div class="contact-item">
+          <strong>Teléfono</strong>
+          <p>+57 316 802 3670</p>
+        </div>
+        <div class="contact-item">
+          <strong>Ubicación</strong>
+          <p>Bogotá, Colombia</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-columns">
+      <div class="footer-col">
+        <p>Trabajo para la Universidad <strong>U Compensar</strong></p>
+        <p>Estudiante: <strong>Viviana Andrea Delgado</strong></p>
+      </div>
+    </div>
+    <div class="footer-divider"></div>
+    <p class="copyright">&copy; 2026 Viviana's Garden. Todos los derechos reservados.</p>
+  </div>
+</footer>
